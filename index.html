@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ela ❤️ Emre</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      overflow:hidden;
+      background:#120000;
+    }
+
+    /* GİRİŞ SAYFASI */
+
+    .login-page{
+      width:100%;
+      height:100vh;
+      background:linear-gradient(135deg,#2b0000,#7a0000,#ff1e56);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .heart{
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:red;
+      transform:rotate(45deg);
+      animation:float 6s linear infinite;
+      opacity:0.6;
+    }
+
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:red;
+      border-radius:50%;
+    }
+
+    .heart::before{
+      top:-10px;
+      left:0;
+    }
+
+    .heart::after{
+      left:-10px;
+      top:0;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) rotate(45deg);
+      }
+      100%{
+        transform:translateY(-120vh) rotate(45deg);
+      }
+    }
+
+    .login-box{
+      width:350px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      color:white;
+      box-shadow:0 0 25px rgba(255,0,80,0.5);
+      z-index:10;
+    }
+
+    .login-box h1{
+      margin-bottom:15px;
+      font-size:32px;
+    }
+
+    .question{
+      margin-bottom:25px;
+      color:#ffd6d6;
+      font-size:18px;
+      line-height:28px;
+    }
+
+    .login-box input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    .login-box button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:#ff004c;
+      color:white;
+      font-size:17px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .login-box button:hover{
+      background:#ff2d69;
+      transform:scale(1.03);
+    }
+
+    .error{
+      margin-top:15px;
+      color:#ffd0d0;
+      display:none;
+    }
+
+    /* ANA SAYFA */
+
+    .main-page{
+      display:none;
+      width:100%;
+      height:100vh;
+      overflow-y:auto;
+      background:linear-gradient(to bottom,#1b0000,#3a0000,#120000);
+      color:white;
+      padding:40px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .title h1{
+      font-size:50px;
+      color:#ff4d88;
+      margin-bottom:20px;
+    }
+
+    .title p{
+      max-width:900px;
+      margin:auto;
+      line-height:35px;
+      font-size:20px;
+      color:#ffe0e0;
+    }
+
+    /* FOTOĞRAF ALANI */
+
+    .gallery{
+      position:relative;
+      width:100%;
+      min-height:900px;
+    }
+
+    .photo-box{
+      width:240px;
+      background:white;
+      color:black;
+      padding:10px;
+      border-radius:15px;
+      position:absolute;
+      box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .photo{
+      width:100%;
+      height:180px;
+      border-radius:10px;
+      background:#ddd;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#666;
+      font-weight:bold;
+      overflow:hidden;
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .note{
+      margin-top:10px;
+      font-size:14px;
+      line-height:22px;
+    }
+
+    /* DAĞINIK YERLEŞİM */
+
+    .box1{ top:20px; left:60px; transform:rotate(-6deg);}
+    .box2{ top:120px; right:90px; transform:rotate(7deg);}
+    .box3{ top:360px; left:200px; transform:rotate(4deg);}
+    .box4{ top:520px; right:220px; transform:rotate(-8deg);}
+    .box5{ top:720px; left:50%; transform:translateX(-50%) rotate(5deg);}
+
+  </style>
+</head>
+<body>
+
+  <!-- GİRİŞ -->
+
+  <div class="login-page" id="loginPage">
+
+    <!-- Kalpler -->
+    <div class="heart" style="left:10%; animation-duration:7s;"></div>
+    <div class="heart" style="left:25%; animation-duration:5s;"></div>
+    <div class="heart" style="left:40%; animation-duration:8s;"></div>
+    <div class="heart" style="left:60%; animation-duration:6s;"></div>
+    <div class="heart" style="left:75%; animation-duration:9s;"></div>
+    <div class="heart" style="left:90%; animation-duration:7s;"></div>
+
+    <div class="login-box">
+      <h1>Ela ❤️</h1>
+
+      <div class="question">
+        “Hafif arabesk aşk mı olur be…<br>
+        İnsan sevince dünyayı bile yakar mı?”
+      </div>
+
+      <input type="password" id="password" placeholder="Şifreyi gir Ela...">
+
+      <button onclick="checkPassword()">Giriş Yap</button>
+
+      <div class="error" id="error">
+        Şifre yanlış güzelim...
+      </div>
+    </div>
+  </div>
+
+  <!-- İKİNCİ SAYFA -->
+
+  <div class="main-page" id="mainPage">
+
+    <div class="title">
+      <h1>Sevgilimee ❤️</h1>
+
+      <p>
+        Sen hayatıma gelen en güzel detay oldun. 
+        Gülüşünle içimi huzur dolduran, sesini duyunca bile günümü güzelleştiren kişisin. 
+        Bazen kelimeler yetmiyor ama şunu bilmeni istiyorum; 
+        seni düşündüğüm her anda yüzümde istemsiz bir gülümseme oluyor.
+        İyi ki varsın Sevgilimmmmmmm...
+      </p>
+    </div>
+
+    <div class="gallery">
+
+      <!-- FOTO 1 -->
+      <div class="photo-box box1">
+        <div class="photo">
+            <img src="tutus.jpg">
+        </div>
+
+        <div class="note">
+          Sahiplenici erkek tutusu boolumm
+        </div>
+      </div>
+
+      <!-- FOTO 2 -->
+      <div class="photo-box box2">
+        <div class="photo">
+          
+          <img src="kamyon.jpg">
+        </div>
+
+        <div class="note">
+          Sağğ koltuk prensesi beeoolumm
+        </div>
+      </div>
+
+      <!-- FOTO 3 -->
+      <div class="photo-box box3">
+        <div class="photo">
+        <img src="kürk.jpg">
+        </div>
+
+        <div class="note">
+          Maşa ve koca ayııı
+        </div>
+      </div>
+
+      <!-- FOTO 4 
+      <div class="photo-box box4">
+        <div class="photo">
+          <img src="kamyon.jpg">
+        </div>
+
+        <div class="note">
+          Buraya romantik bir söz yaz...
+        </div>
+      </div>
+
+       FOTO 5 
+      <div class="photo-box box5">
+        <div class="photo">
+          FOTOĞRAF
+          <img src="foto5.jpg"> 
+        </div>
+
+        <div class="note">
+          “Seninle her şey daha güzel...”
+        </div>
+      </div>
+      -->
+
+    </div>
+  </div>
+
+  <script>
+    function checkPassword(){
+
+      const password = document.getElementById("password").value;
+      const loginPage = document.getElementById("loginPage");
+      const mainPage = document.getElementById("mainPage");
+      const error = document.getElementById("error");
+
+      if(password === "27 ocak"){
+        loginPage.style.display = "none";
+        mainPage.style.display = "block";
+        document.body.style.overflow = "auto";
+      }else{
+        error.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
